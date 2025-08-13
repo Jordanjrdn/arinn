@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You My Love ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #ffebee;
+            background-image: url('https://i.pinimg.com/originals/7a/3b/a6/7a3ba6f1946a5b9d0a5a8a5a5a5a5a5a.png');
+            background-size: cover;
+            color: #d81b60;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #ff4081;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .heart {
+            color: #ff4081;
+            font-size: 2em;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .message {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 3px dashed #ff80ab;
+        }
+        
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border: 10px solid #ffcdd2;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .btn {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            background-color: #d81b60;
+            transform: scale(1.05);
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart-float {
+            position: absolute;
+            font-size: 20px;
+            color: #ff4081;
+            opacity: 0;
+            animation: float 6s ease-in infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .music-control {
+            position:fixed;
+            bottom: 15px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        footer {
+            margin-top: 30px;
+            font-size: 0.8em;
+            color: #ff80ab;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="container">
+        <h1>For You <span class="heart">❤️</span> My Love</h1>
+        
+        <div class="photo-frame">
+            <img src="https://i.pinimg.com/originals/7a/3b/a6/7a3ba6f1946a5b9d0a5a8a5a5a5a5a5a.png" alt="Couple Photo">
+        </div>
+        
+        <div class="message">
+            <p>Every moment with you feels like a beautiful dream...</p>
+            <p>Your smile brightens my darkest days,</p>
+            <p>Your voice is my favorite melody,</p>
+            <p>And your love is the most precious gift I've ever received.</p>
+            <p class="heart">❤️</p>
+        </div>
+        
+        <button class="btn" id="loveBtn">Click for Love!</button>
+        <button class="btn" id="hugBtn">Virtual Hug!</button>
+        
+        <div class="message">
+            <h2>Why I Love You:</h2>
+            <ul style="text-align: left; list-style-type: none;">
+                <li>❤️ You make me happy without even trying</li>
+                <li>❤️ Your kindness shines brighter than the sun</li>
+                <li>❤️ You understand me like no one else</li>
+                <li>❤️ Your laughter is my favorite sound</li>
+                <li>❤️ You're my home wherever we are</li>
+            </ul>
+        </div>
+        
+        <footer>
+            Made with <span class="heart">❤️</span> for you, my special someone
+        </footer>
+    </div>
+    
+    <div class="music-control">
+        <button class="btn" id="musicBtn">Play Music</button>
+    </div>
+    
+    <audio id="bgMusic" loop >
+        <source src="./0809.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <script>
+        // Floating hearts
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        
+        setInterval(createHearts, 300);
+        
+        // Buttons
+        document.getElementById('loveBtn').addEventListener('click', function() {
+            alert("I LOVE YOU SO MUCH! ❤️❤️❤️");
+        });
+        
+        document.getElementById('hugBtn').addEventListener('click', function() {
+            alert("Sending you the warmest virtual hug! 🤗❤️");
+        });
+        
+        // Music control
+        const musicBtn = document.getElementById('musicBtn');
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+        
+        musicBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.textContent = 'Play Music';
+            } else {
+                bgMusic.play();
+                musicBtn.textContent = 'Pause Music';
+            }
+            isPlaying = !isPlaying;
+        });
+        
+        // You can replace the music with any romantic song you like
+        // Just change the src in the audio element
+    </script>
+</body>
+</html>
